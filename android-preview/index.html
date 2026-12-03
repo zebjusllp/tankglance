@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#edf3f1">
+  <meta name="referrer" content="strict-origin">
+  <link rel="icon" href="./app/tankglance-icon-48.png">
+  <link rel="stylesheet" href="./preview.css">
+  <title>Android preview · TankGlance</title>
+</head>
+<body>
+  <div class="gallery">
+    <aside class="sidebar">
+      <img class="wordmark" src="./app/tankglance-wordmark.webp" width="690" height="153" alt="TankGlance">
+      <h1>Android preview</h1>
+      <nav aria-label="App screens" id="screens"></nav>
+      <a id="open-app" class="open-app" href="./app/" target="_blank" rel="noopener">
+        <span>Open full screen</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5v14h14v-3M13 4h7v7M20 4 10 14"/></svg>
+      </a>
+    </aside>
+    <main class="stage">
+      <div class="handset">
+        <iframe id="app-preview" title="TankGlance Android app" allow="camera; clipboard-write; web-share" allowfullscreen></iframe>
+      </div>
+      <noscript><a href="./app/">Open TankGlance</a></noscript>
+    </main>
+  </div>
+  <script type="module" src="./preview.js"></script>
+</body>
+</html>
