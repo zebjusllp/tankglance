@@ -1,3 +1,5 @@
+import {copyPublicRoute} from "./public-route.js";
+
 const screens = [
   ["fleet", "Overview", "അവലോകനം", "M3 4h7v7H3z M14 4h7v4h-7z M14 12h7v8h-7z M3 15h7v5H3z"],
   ["tank", "Tank level", "ജലനില", "M4 4h16v12a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z M4 12q4-3 8 0t8 0"],
@@ -15,16 +17,11 @@ const routeToScreen = {
   checks:"tank", battery:"tank", batteryAlerts:"settings", cal:"settings", manage:"settings",
   nameNew:"add", scan:"add",
 };
-const views = new Set(screens.map(([page]) => page));
+const views = new Set([...screens.map(([page]) => page), ...Object.keys(routeToScreen)]);
 const parentAddress = new URL(location.href);
 const appAddress = new URL("./app/", parentAddress);
 appAddress.searchParams.set("preview", "1");
-const device = parentAddress.searchParams.get("device");
-if (/^\d{10}$/.test(device ?? "")) {
-  appAddress.searchParams.set("device", device);
-  const view = parentAddress.searchParams.get("view");
-  if (views.has(view)) appAddress.searchParams.set("view", view);
-}
+copyPublicRoute(parentAddress, appAddress, views);
 
 const frame = document.querySelector("#app-preview");
 const menu = document.querySelector("#screens");
@@ -79,7 +76,7 @@ window.addEventListener("message", event => {
   const firstRoute = !ready;
   ready = true;
   hasDevice = message.hasDevice === true;
-  if (firstRoute && !hasDevice && !appAddress.searchParams.has("device") && message.page === "fleet") {
+  if (firstRoute && !hasDevice && !appAddress.searchParams.has("device") && !appAddress.searchParams.has("devices") && message.page === "fleet") {
     // A fresh preview opens the real pairing form. Existing fleets and explicit
     // device links keep their normal Android startup behavior.
     frame.contentWindow.postMessage({type:"tankglance:preview:navigate", page:"add"}, location.origin);
@@ -90,12 +87,7 @@ window.addEventListener("message", event => {
   // Copy only the public deep-link fields into the full-screen shortcut.
   const current = new URL(frame.contentWindow.location.href);
   const full = new URL("./app/", parentAddress);
-  for (const name of ["device", "kit"]) {
-    const value = current.searchParams.get(name);
-    if (/^\d{10}$/.test(value ?? "")) full.searchParams.set(name, value);
-  }
-  const view = current.searchParams.get("view");
-  if (view && (views.has(view) || Object.hasOwn(routeToScreen, view))) full.searchParams.set("view", view);
+  copyPublicRoute(current, full, views);
   openApp.href = full.href;
 });
 
