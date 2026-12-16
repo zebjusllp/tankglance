@@ -6,14 +6,13 @@ const screens = [
   ["history", "Level history", "ജലനില ചരിത്രം", "M3 4v16h18 M6 15l4-5 4 2 6-7"],
   ["reports", "Water usage", "ജല ഉപയോഗം", "M4 20v-7h3v7z M10 20V4h3v16z M16 20v-11h3v11z"],
   ["equipment", "Equipment", "ഉപകരണങ്ങൾ", "M4 8h5l1-3h5l1 3h4v11H4z M12 14a3 3 0 1 1 6 0 3 3 0 1 1-6 0"],
-  ["groups", "Groups", "ഗ്രൂപ്പുകൾ", "M3 7h7l2 2h9v11H3z M5 4h7l2 2h5"],
   ["logbook", "Alerts", "അലേർട്ടുകൾ", "M4 17h16l-2-3v-4a6 6 0 0 0-12 0v4z M10 20q2 2 4 0"],
   ["settings", "Settings", "ക്രമീകരണങ്ങൾ", "M3 6h18 M3 12h18 M3 18h18 M8 3v6 M16 9v6 M9 15v6"],
   ["add", "Add device", "ഉപകരണം ചേർക്കുക", "M12 5v14 M5 12h14"],
 ];
 const routeToScreen = {
   graph:"history", siteReports:"reports", siteEquipment:"equipment", general:"settings", mobileMore:"fleet",
-  groupEditor:"groups", removeGroup:"groups", importGroup:"groups", equipmentHistory:"equipment",
+  removeDevice:"fleet", equipmentHistory:"equipment",
   checks:"tank", battery:"tank", batteryAlerts:"settings", cal:"settings", manage:"settings",
   nameNew:"add", scan:"add",
 };
