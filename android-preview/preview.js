@@ -3,7 +3,7 @@ import {copyPublicRoute} from "./public-route.js";
 const screens = [
   ["fleet", "Overview", "അവലോകനം", "M3 4h7v7H3z M14 4h7v4h-7z M14 12h7v8h-7z M3 15h7v5H3z"],
   ["tank", "Tank level", "ജലനില", "M4 4h16v12a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z M4 12q4-3 8 0t8 0"],
-  ["graph", "Level history", "ജലനില ചരിത്രം", "M3 4v16h18 M6 15l4-5 4 2 6-7"],
+  ["history", "Level history", "ജലനില ചരിത്രം", "M3 4v16h18 M6 15l4-5 4 2 6-7"],
   ["reports", "Water usage", "ജല ഉപയോഗം", "M4 20v-7h3v7z M10 20V4h3v16z M16 20v-11h3v11z"],
   ["equipment", "Equipment", "ഉപകരണങ്ങൾ", "M4 8h5l1-3h5l1 3h4v11H4z M12 14a3 3 0 1 1 6 0 3 3 0 1 1-6 0"],
   ["groups", "Groups", "ഗ്രൂപ്പുകൾ", "M3 7h7l2 2h9v11H3z M5 4h7l2 2h5"],
@@ -12,7 +12,7 @@ const screens = [
   ["add", "Add device", "ഉപകരണം ചേർക്കുക", "M12 5v14 M5 12h14"],
 ];
 const routeToScreen = {
-  siteReports:"reports", siteEquipment:"equipment", general:"settings", mobileMore:"fleet",
+  graph:"history", siteReports:"reports", siteEquipment:"equipment", general:"settings", mobileMore:"fleet",
   groupEditor:"groups", removeGroup:"groups", importGroup:"groups", equipmentHistory:"equipment",
   checks:"tank", battery:"tank", batteryAlerts:"settings", cal:"settings", manage:"settings",
   nameNew:"add", scan:"add",
@@ -44,7 +44,7 @@ function renderMenu(lang) {
     for (const [page, en, mal] of screens) buttons.get(page).lastChild.textContent = ml ? mal : en;
   }
   for (const [page, button] of buttons) {
-    const needsTank = !hasDevice && (page === "graph" || page === "tank");
+    const needsTank = !hasDevice && (page === "history" || page === "tank");
     button.disabled = !ready || needsTank;
     button.title = needsTank ? (ml ? "ആദ്യം ഒരു ഉപകരണം ചേർക്കുക" : "Add a device first") : "";
     if (page === activeScreen) button.setAttribute("aria-current", "page");
