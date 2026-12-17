@@ -18,7 +18,7 @@ const views = new Set([...screens.map(([page]) => page), ...Object.keys(routeToS
 const parentAddress = new URL(location.href);
 const appAddress = new URL("./app/index.html", parentAddress);
 appAddress.searchParams.set("preview", "1");
-appAddress.searchParams.set("build", "1.4.1");
+appAddress.searchParams.set("build", "1.4.2");
 copyPublicRoute(parentAddress, appAddress, views);
 
 const frame = document.querySelector("#app-preview");
@@ -79,7 +79,7 @@ window.addEventListener("message", event => {
   // Copy only the public deep-link fields into the full-screen shortcut.
   const current = new URL(frame.contentWindow.location.href);
   const full = new URL("./app/index.html", parentAddress);
-  full.searchParams.set("build","1.4.1");
+  full.searchParams.set("build","1.4.2");
   copyPublicRoute(current, full, views);
   openApp.href = full.href;
 });
