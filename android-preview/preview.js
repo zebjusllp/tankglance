@@ -18,7 +18,7 @@ const routeToScreen = {
 };
 const views = new Set([...screens.map(([page]) => page), ...Object.keys(routeToScreen)]);
 const parentAddress = new URL(location.href);
-const appAddress = new URL("./app/", parentAddress);
+const appAddress = new URL("./app/index.html", parentAddress);
 appAddress.searchParams.set("preview", "1");
 copyPublicRoute(parentAddress, appAddress, views);
 
@@ -85,7 +85,7 @@ window.addEventListener("message", event => {
   renderMenu(doc?.documentElement.lang === "ml" ? "ml" : "en");
   // Copy only the public deep-link fields into the full-screen shortcut.
   const current = new URL(frame.contentWindow.location.href);
-  const full = new URL("./app/", parentAddress);
+  const full = new URL("./app/index.html", parentAddress);
   copyPublicRoute(current, full, views);
   openApp.href = full.href;
 });
