@@ -1,25 +1,24 @@
 import {copyPublicRoute} from "./public-route.js";
 
 const screens = [
-  ["fleet", "Overview", "അവലോകനം", "M3 4h7v7H3z M14 4h7v4h-7z M14 12h7v8h-7z M3 15h7v5H3z"],
   ["tank", "Tank level", "ജലനില", "M4 4h16v12a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z M4 12q4-3 8 0t8 0"],
   ["history", "Level history", "ജലനില ചരിത്രം", "M3 4v16h18 M6 15l4-5 4 2 6-7"],
   ["reports", "Water usage", "ജല ഉപയോഗം", "M4 20v-7h3v7z M10 20V4h3v16z M16 20v-11h3v11z"],
   ["equipment", "Equipment", "ഉപകരണങ്ങൾ", "M4 8h5l1-3h5l1 3h4v11H4z M12 14a3 3 0 1 1 6 0 3 3 0 1 1-6 0"],
   ["logbook", "Alerts", "അലേർട്ടുകൾ", "M4 17h16l-2-3v-4a6 6 0 0 0-12 0v4z M10 20q2 2 4 0"],
-  ["settings", "Settings", "ക്രമീകരണങ്ങൾ", "M3 6h18 M3 12h18 M3 18h18 M8 3v6 M16 9v6 M9 15v6"],
-  ["add", "Add device", "ഉപകരണം ചേർക്കുക", "M12 5v14 M5 12h14"],
+  ["general", "Settings", "ക്രമീകരണങ്ങൾ", "M3 6h18 M3 12h18 M3 18h18 M8 3v6 M16 9v6 M9 15v6"],
 ];
 const routeToScreen = {
-  graph:"history", siteReports:"reports", siteEquipment:"equipment", general:"settings", mobileMore:"fleet",
-  removeDevice:"fleet", equipmentHistory:"equipment",
-  checks:"tank", battery:"tank", batteryAlerts:"settings", cal:"settings", manage:"settings",
-  nameNew:"add", scan:"add",
+  graph:"history", siteReports:"reports", siteEquipment:"equipment", settings:"general", mobileMore:"general", fleet:"tank",
+  removeDevice:"general", equipmentHistory:"equipment",
+  checks:"tank", battery:"tank", batteryAlerts:"general", cal:"general", manage:"general",
+  nameNew:"general", scan:"general", add:"general",
 };
 const views = new Set([...screens.map(([page]) => page), ...Object.keys(routeToScreen)]);
 const parentAddress = new URL(location.href);
 const appAddress = new URL("./app/index.html", parentAddress);
 appAddress.searchParams.set("preview", "1");
+appAddress.searchParams.set("build", "1.4.1");
 copyPublicRoute(parentAddress, appAddress, views);
 
 const frame = document.querySelector("#app-preview");
@@ -29,7 +28,7 @@ const svgNS = "http://www.w3.org/2000/svg";
 const buttons = new Map();
 let language;
 let hasDevice = false;
-let activeScreen = "fleet";
+let activeScreen = "tank";
 let ready = false;
 
 function renderMenu(lang) {
@@ -43,9 +42,9 @@ function renderMenu(lang) {
     for (const [page, en, mal] of screens) buttons.get(page).lastChild.textContent = ml ? mal : en;
   }
   for (const [page, button] of buttons) {
-    const needsTank = !hasDevice && (page === "history" || page === "tank");
+    const needsTank = !hasDevice && page === "history";
     button.disabled = !ready || needsTank;
-    button.title = needsTank ? (ml ? "ആദ്യം ഒരു ഉപകരണം ചേർക്കുക" : "Add a device first") : "";
+    button.title = needsTank ? (ml ? "ഉപകരണം ക്രമീകരിക്കണം" : "Device setup required") : "";
     if (page === activeScreen) button.setAttribute("aria-current", "page");
     else button.removeAttribute("aria-current");
   }
@@ -72,20 +71,15 @@ window.addEventListener("message", event => {
   if (event.origin !== location.origin || event.source !== frame.contentWindow) return;
   const message = event.data;
   if (message?.type !== "tankglance:preview:route" || typeof message.page !== "string") return;
-  const firstRoute = !ready;
   ready = true;
   hasDevice = message.hasDevice === true;
-  if (firstRoute && !hasDevice && !appAddress.searchParams.has("device") && !appAddress.searchParams.has("devices") && message.page === "fleet") {
-    // A fresh preview opens the real pairing form. Existing fleets and explicit
-    // device links keep their normal Android startup behavior.
-    frame.contentWindow.postMessage({type:"tankglance:preview:navigate", page:"add"}, location.origin);
-  }
   activeScreen = routeToScreen[message.page] ?? message.page;
   const doc = frame.contentDocument;
   renderMenu(doc?.documentElement.lang === "ml" ? "ml" : "en");
   // Copy only the public deep-link fields into the full-screen shortcut.
   const current = new URL(frame.contentWindow.location.href);
   const full = new URL("./app/index.html", parentAddress);
+  full.searchParams.set("build","1.4.1");
   copyPublicRoute(current, full, views);
   openApp.href = full.href;
 });
