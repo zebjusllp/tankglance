@@ -23,7 +23,7 @@ body {margin: 0}
   border-right: 1px solid #d2dfdb;
   background: #fcfdfc;
 }
-.wordmark {display:block; width:148px; height:auto; max-width:100%; margin:0 8px}
+.wordmark {display:block; width:175px; height:auto; max-width:100%; margin:0 8px}
 h1 {margin: clamp(22px, 4vh, 40px) 8px 14px; font-size:1.22rem; letter-spacing:-.025em}
 nav {display:grid; gap:3px; margin-bottom:16px}
 nav button, .open-app {
@@ -88,7 +88,7 @@ iframe {width:100%;height:100%;border:0;display:block;border-radius:22px;backgro
 :root[data-theme="dark"] {
   color: #e6f4ef; background: #102021;
   .sidebar { background: #172d2d; border-color: #42625f; }
-  .wordmark { filter: brightness(0) invert(.94); }
+  .wordmark { content: url("./app/alfa-aquasense-wordmark-dark.webp"); }
   .stage { background: radial-gradient(ellipse at 72% 22%, #213d37, #102021 65%); }
   nav button,.open-app { color: #c4dcd4; }
   nav button[aria-current="page"],nav button:enabled:hover,.open-app:hover { color: #97e6cf; background: #2b5147; }
