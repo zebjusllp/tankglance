@@ -26,7 +26,8 @@ export function copyPublicRoute(from, to, allowedViews) {
     out.set("device", src.get("device"));
     if (src.has("kit")) out.set("kit", src.get("kit"));
   }
-  if (allowedViews.has(view)) out.set("view", view);
+  if (view === "reports" || view === "siteReports") out.set("view", view);
+  else if (allowedViews.has(view)) out.set("view", view);
   if (["graph", "reports", "siteReports"].includes(view)) {
     for (const [key, pattern] of Object.entries(fields)) {
       if (matches(key, pattern)) out.set(key, src.get(key));
