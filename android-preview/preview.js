@@ -1,5 +1,6 @@
 import {copyPublicRoute} from "./public-route.js";
 
+const version = new URL(import.meta.url).searchParams.get("v");
 const screens = [
   ["tank", "Tank level", "ജലനില", "M4 4h16v12a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z M4 12q4-3 8 0t8 0"],
   ["history", "Level history", "ജലനില ചരിത്രം", "M3 4v16h18 M6 15l4-5 4 2 6-7"],
@@ -16,7 +17,7 @@ const views = new Set([...screens.map(([page]) => page), ...Object.keys(routeToS
 const parentAddress = new URL(location.href);
 const appAddress = new URL("./app/index.html", parentAddress);
 appAddress.searchParams.set("preview", "1");
-appAddress.searchParams.set("build", "1.4.13");
+if (version) appAddress.searchParams.set("build", version);
 copyPublicRoute(parentAddress, appAddress, views);
 
 const frame = document.querySelector("#app-preview");
@@ -77,7 +78,7 @@ window.addEventListener("message", event => {
   // Copy only the public deep-link fields into the full-screen shortcut.
   const current = new URL(frame.contentWindow.location.href);
   const full = new URL("./app/index.html", parentAddress);
-  full.searchParams.set("build","1.4.13");
+  if (version) full.searchParams.set("build", version);
   copyPublicRoute(current, full, views);
   openApp.href = full.href;
 });
